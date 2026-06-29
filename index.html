@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary Practice — Unit (June)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF9F4;--ink:#1B2436;--ink-soft:#5A6478;--line:#E4DFD3;--chip:#FFFFFF;
+    --accent:#E0922B;--accent-ink:#7A4A0E;--right:#2E8B7B;--right-bg:#E6F2EF;
+    --wrong:#C8475C;--wrong-bg:#F8E8EB;--shadow:0 1px 2px rgba(27,36,54,.06),0 6px 18px rgba(27,36,54,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;padding:0 16px 80px}
+  .wrap{max-width:780px;margin:0 auto}
+  header{padding:30px 0 18px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+  .kicker{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.02;margin:.18em 0 .15em;letter-spacing:-.01em}
+  .sub{color:var(--ink-soft);font-size:.95rem;max-width:54ch}
+
+  button{font-family:inherit;cursor:pointer}
+  .btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.9rem;transition:transform .08s,opacity .15s}
+  .btn:hover{transform:translateY(-1px)} .btn.ghost{background:transparent;color:var(--ink)} .btn.small{padding:7px 13px;font-size:.82rem}
+
+  .scorebar{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .score{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.05rem}
+  .score b{color:var(--right)} .bar-actions{display:flex;gap:8px}
+
+  .ex{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .ex-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+  .ex-num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--accent);font-size:1.05rem}
+  .ex-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.18rem}
+  .ex-instr{color:var(--ink-soft);font-size:.9rem;margin:2px 0 16px}
+
+  .tray{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;margin-bottom:16px;min-height:52px}
+  .tray:empty::after{content:"all words placed";color:var(--ink-soft);font-size:.82rem;font-style:italic}
+  .chip{display:inline-flex;align-items:center;background:var(--chip);border:1.5px solid var(--line);border-radius:9px;padding:7px 12px;font-weight:600;font-size:.92rem;color:var(--ink);box-shadow:0 1px 1px rgba(27,36,54,.05);transition:transform .08s,border-color .12s,background .12s}
+  .chip:hover{transform:translateY(-1px)}
+  .chip.selected{border-color:var(--accent);background:#FDF3E3;box-shadow:0 0 0 3px rgba(224,146,43,.22)}
+
+  .lines p{margin:0 0 13px;font-size:1rem}
+  .slot{display:inline-flex;align-items:center;justify-content:center;min-width:122px;height:34px;padding:0 8px;margin:0 3px;border:none;border-bottom:2px solid var(--accent);background:#FCF6EC;border-radius:6px 6px 0 0;font-family:inherit;font-weight:600;font-size:.92rem;color:var(--accent-ink);vertical-align:middle}
+  .slot.empty{color:var(--ink-soft);font-weight:500;background:#F3EFE6;border-bottom-color:var(--line)}
+  .slot.ok{background:var(--right-bg);border-bottom-color:var(--right);color:var(--right)}
+  .slot.no{background:var(--wrong-bg);border-bottom-color:var(--wrong);color:var(--wrong)}
+
+  .q{margin:0 0 16px} .q p{margin:0 0 8px;font-size:1rem}
+  .opts{display:flex;flex-direction:column;gap:7px}
+  .opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;font-size:.94rem;text-align:left;width:100%;color:var(--ink)}
+  .opt:hover{border-color:var(--accent)} .opt.pick{border-color:var(--accent);background:#FDF3E3}
+  .opt.ok{border-color:var(--right);background:var(--right-bg);color:var(--right);font-weight:600}
+  .opt.no{border-color:var(--wrong);background:var(--wrong-bg);color:var(--wrong)}
+  .opt .mk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700}
+  .opt.pick .mk{border-color:var(--accent);background:var(--accent);color:#fff}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media(max-width:560px){.cols{grid-template-columns:1fr}}
+  .col{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;min-height:120px;display:flex;flex-direction:column}
+  .col h4{margin:0;background:var(--ink);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:.82rem;font-weight:700;padding:9px 11px;line-height:1.2}
+  .col .drop{padding:10px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .col .drop:empty::after{content:"tap a word, then tap here";color:var(--ink-soft);font-size:.76rem;font-style:italic}
+
+  .pairs{display:flex;flex-direction:column;gap:12px}
+  .pair{display:flex;flex-direction:column;gap:5px}
+  .pair label{font-size:.92rem;color:var(--ink)}
+  input[type=text]{font-family:inherit;font-size:.95rem;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%}
+  input[type=text]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(224,146,43,.18)}
+  input.ok{border-color:var(--right);background:var(--right-bg)} input.no{border-color:var(--wrong);background:var(--wrong-bg)}
+  .reveal{font-size:.85rem;color:var(--right);margin-top:3px;display:none} .reveal.show{display:block}
+
+  .ex-foot{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .verdict{font-size:.88rem;font-weight:600} .verdict.ok{color:var(--right)} .verdict.no{color:var(--wrong)}
+  *:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">English · self-check practice</div>
+    <h1>Vocabulary Practice</h1>
+    <p class="sub">Seven exercises. Tap a word and drop it in place, choose, sort, or type — then press Check. Everything runs in your browser; nothing is saved or sent.</p>
+  </header>
+
+  <div class="scorebar">
+    <div class="score" id="score">Score: <b>—</b></div>
+    <div class="bar-actions">
+      <button class="btn small ghost" id="resetAll">Reset</button>
+      <button class="btn small" id="checkAll">Check everything</button>
+    </div>
+  </div>
+
+  <section class="ex">
+    <div class="ex-head"><span class="ex-num">1</span><span class="ex-title">Match the word to its meaning</span></div>
+    <p class="ex-instr">Tap a word, then tap the line it belongs to. Tap a filled line to send the word back.</p>
+    <div class="tray" id="matchTray"></div>
+    <div class="lines" id="matchLines"></div>
+    <div class="ex-foot"><button class="btn small" data-check="match">Check</button><span class="verdict" data-v="match"></span></div>
+  </section>
+
+  <section class="ex">
+    <div class="ex-head"><span class="ex-num">2</span><span class="ex-title">Drop the word in the gap</span></div>
+    <p class="ex-instr">Tap a word, then tap a gap.</p>
+    <div class="tray" id="gapTray"></div>
+    <div class="lines" id="gapLines"></div>
+    <div class="ex-foot"><button class="btn small" data-check="gap">Check</button><span class="verdict" data-v="gap"></span></div>
+  </section>
+
+  <section class="ex">
+    <div class="ex-head"><span class="ex-num">3</span><span class="ex-title">Choose the best word</span></div>
+    <p class="ex-instr">One answer per question.</p>
+    <div id="mcWrap"></div>
+    <div class="ex-foot"><button class="btn small" data-check="mc">Check</button><span class="verdict" data-v="mc"></span></div>
+  </section>
+
+  <section class="ex">
+    <div class="ex-head"><span class="ex-num">4</span><span class="ex-title">Sort into the table</span></div>
+    <p class="ex-instr">Tap a word, then tap the column it belongs to.</p>
+    <div class="tray" id="sortTray"></div>
+    <div class="cols" id="sortCols"></div>
+    <div class="ex-foot"><button class="btn small" data-check="sort">Check</button><span class="verdict" data-v="sort"></span></div>
+  </section>
+
+  <section class="ex">
+    <div class="ex-head"><span class="ex-num">5</span><span class="ex-title">Complete the phrases</span></div>
+    <p class="ex-instr">Type the missing word in each common phrase.</p>
+    <div class="pairs" id="phWrap"></div>
+    <div class="ex-foot"><button class="btn small" data-check="ph">Check</button><span class="verdict" data-v="ph"></span></div>
+  </section>
+
+  <section class="ex">
+    <div class="ex-head"><span class="ex-num">6</span><span class="ex-title">Words with two meanings</span></div>
+    <p class="ex-instr">Each word fits two meanings. Tap a word, then tap the line. Every word is used twice.</p>
+    <div class="tray" id="twoTray"></div>
+    <div class="lines" id="twoLines"></div>
+    <div class="ex-foot"><button class="btn small" data-check="two">Check</button><span class="verdict" data-v="two"></span></div>
+  </section>
+
+  <section class="ex">
+    <div class="ex-head"><span class="ex-num">7</span><span class="ex-title">Translate into English</span></div>
+    <p class="ex-instr">Several wordings and contractions are accepted (“I'd” = “I would”). Stuck? Use “Show answers”.</p>
+    <div class="pairs" id="trWrap"></div>
+    <div class="ex-foot">
+      <button class="btn small" data-check="tr">Check</button>
+      <button class="btn small ghost" id="trReveal">Show answers</button>
+      <span class="verdict" data-v="tr"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ============================================================
+   CONTENT — edit here to change the worksheet.
+   ============================================================ */
+const DATA = {
+  match: {
+    bank:["humidity","awkward","scenic","stubborn","warm-hearted","appalling","considerate","encourage","noticeable","appealing","suburbs","disastrous"],
+    items:[
+      {def:"to give someone confidence or support to do something", answer:"encourage"},
+      {def:"not willing to change your mind", answer:"stubborn"},
+      {def:"extremely bad; causing great damage", answer:"disastrous"},
+      {def:"easy to see or notice", answer:"noticeable"},
+      {def:"attractive or interesting", answer:"appealing"},
+      {def:"having beautiful natural views", answer:"scenic"},
+      {def:"shocking and very bad", answer:"appalling"},
+      {def:"the amount of water in the air", answer:"humidity"},
+      {def:"the residential areas around the edge of a city", answer:"suburbs"},
+      {def:"causing embarrassment; not comfortable", answer:"awkward"},
+      {def:"caring about other people's feelings", answer:"considerate"},
+      {def:"kind and friendly", answer:"warm-hearted"},
+    ]
+  },
+  gap: {
+    bank:["acknowledge","look after","once in a while","wrap up","air conditioning","encourage","spoil","suburbs","pinch","catch up"],
+    items:[
+      {before:"I missed two lessons, so I need to ", after:" with the class.", answer:"catch up"},
+      {before:"Could you ", after:" my cat while I'm away?", answer:"look after"},
+      {before:"We only go to the cinema ", after:".", answer:"once in a while"},
+      {before:"Let's ", after:" the meeting; it's getting late.", answer:"wrap up"},
+      {before:"It was so hot that we turned on the ", after:".", answer:"air conditioning"},
+      {before:"Good teachers ", after:" students to ask questions.", answer:"encourage"},
+      {before:"Don't leave the milk out — it will ", after:".", answer:"spoil"},
+      {before:"They moved from the city centre to the quiet ", after:".", answer:"suburbs"},
+      {before:"Be careful not to ", after:" your finger in the door.", answer:"pinch"},
+      {before:"She refused to ", after:" that she was wrong.", answer:"acknowledge"},
+    ]
+  },
+  mc: [
+    {q:"The view from the mountain was beautiful and very ____.", opts:["awkward","scenic","stubborn","disastrous"], answer:1},
+    {q:"The exam results were ____ — almost everyone failed.", opts:["appalling","appealing","warm-hearted","noticeable"], answer:0},
+    {q:"We took a ____ before the real test to practise.", opts:["features","mock exam","humidity","suburbs"], answer:1},
+    {q:"He prefers to ____ rather than be taught by others.", opts:["catch up","wrap up","learn independently","look after"], answer:2},
+    {q:"The high ____ made the air feel heavy and wet.", opts:["humidity","features","suburbs","air conditioning"], answer:0},
+    {q:"This new phone has many useful ____.", opts:["suburbs","features","pinch","memories"], answer:1},
+    {q:"It was an ____ moment when I forgot his name.", opts:["appealing","scenic","awkward","unspoiled"], answer:2},
+    {q:"The beach was clean and ____ by tourism.", opts:["spoiled","noticeable","considerate","unspoiled"], answer:3},
+  ],
+  sort: {
+    columns:["People & character","Places & environment","School & studying"],
+    words:[
+      {w:"warm-hearted",c:0},{w:"considerate",c:0},{w:"stubborn",c:0},{w:"awkward",c:0},
+      {w:"scenic",c:1},{w:"suburbs",c:1},{w:"humidity",c:1},{w:"unspoiled",c:1},
+      {w:"mock exam",c:2},{w:"catch up",c:2},{w:"learn independently",c:2},{w:"encourage",c:2},
+    ],
+    shuffle:true
+  },
+  ph: [
+    {clue:"look ____ the children   (= take care of them)", answer:"after"},
+    {clue:"____ in a while   (= sometimes)", answer:"once"},
+    {clue:"don't ____   (= don't trouble yourself)", answer:"bother"},
+    {clue:"____ common memories   (= create shared memories)", answer:"build"},
+    {clue:"catch ____ with the others   (= reach the same level)", answer:"up"},
+    {clue:"wrap it ____   (= finish / conclude)", answer:"up"},
+    {clue:"I had official matters to attend ____   (= to deal with)", answer:"to"},
+    {clue:"a mock ____   (= a practice test)", answer:"exam"},
+  ],
+  two: {
+    bank:["spoil","mock","catch up","pinch","mock","spoil","pinch","catch up"],
+    items:[
+      {def:"to make something bad or ruined", answer:"spoil"},
+      {def:"to treat a child too kindly and give them too much", answer:"spoil"},
+      {def:"to squeeze skin between your finger and thumb", answer:"pinch"},
+      {def:"(of shoes) to be too tight and cause pain", answer:"pinch"},
+      {def:"to laugh at someone in an unkind way", answer:"mock"},
+      {def:"practice and not real, like a test before the exam", answer:"mock"},
+      {def:"to reach the same level as others after being behind", answer:"catch up"},
+      {def:"to meet and talk with someone you haven't seen for a while", answer:"catch up"},
+    ]
+  },
+  tr: [
+    {pl:"Miałem kilka spraw urzędowych do załatwienia.", accept:["i had some official matters to attend to","i had a few official matters to attend to","i had some official business to attend to"]},
+    {pl:"Od czasu do czasu chodzimy na spacery.", accept:["once in a while we go for walks","we go for walks once in a while","from time to time we go for walks"]},
+    {pl:"Opiekował się nami.", accept:["he looked after us","he took care of us"]},
+    {pl:"On jest bardziej troskliwy niż jego brat.", accept:["he is more considerate than his brother","he's more considerate than his brother"]},
+    {pl:"Nie zawracaj sobie głowy.", accept:["do not bother","dont bother","don't trouble yourself"]},
+    {pl:"Pogoda była katastrofalna.", accept:["the weather was disastrous","the weather was appalling"]},
+    {pl:"Przyznała, że się myliła.", accept:["she acknowledged that she was wrong","she acknowledged she was wrong","she admitted that she was wrong"]},
+    {pl:"Lubię tworzyć wspólne wspomnienia z rodziną.", accept:["i like to build common memories with my family","i like building common memories with my family"]},
+  ]
+};
+
+/* ============================================================
+   ENGINE
+   ============================================================ */
+function norm(s){
+  s=(s||"").toString().toLowerCase().replace(/[’`]/g,"'").trim();
+  const c={"i'd":"i would","i'll":"i will","i'm":"i am","i've":"i have",
+    "you're":"you are","you'd":"you would","you'll":"you will","you've":"you have",
+    "we're":"we are","we'd":"we would","we'll":"we will","we've":"we have",
+    "they're":"they are","they'd":"they would","they'll":"they will",
+    "it's":"it is","that's":"that is","there's":"there is","let's":"let us",
+    "he's":"he is","she's":"she is","what's":"what is","don't":"do not",
+    "doesn't":"does not","didn't":"did not","can't":"cannot","won't":"will not",
+    "wouldn't":"would not","couldn't":"could not","isn't":"is not","aren't":"are not",
+    "wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not",
+    "hadn't":"had not","shouldn't":"should not"};
+  s=s.replace(/[a-z]+'[a-z]+/g,m=>c[m]||m);
+  s=s.replace(/[.,!?;:'"()\-]/g," ").replace(/\s+/g," ").trim();
+  return s;
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+let selected=null;
+
+function makeChip(word,tray){
+  const chip=el("button","chip",word);chip.type="button";
+  chip.addEventListener("click",()=>{
+    if(selected&&selected.chip===chip){chip.classList.remove("selected");selected=null;return;}
+    document.querySelectorAll(".chip.selected").forEach(c=>c.classList.remove("selected"));
+    selected={chip,word,tray};chip.classList.add("selected");
+  });
+  return chip;
+}
+
+/* generic slot exercise: gap (before/after) or def (definition + slot) */
+function buildSlot(trayId,linesId,bank,items){
+  const tray=$(trayId),lines=$(linesId);tray.innerHTML="";lines.innerHTML="";
+  shuffle(bank).forEach(w=>tray.appendChild(makeChip(w,tray)));
+  items.forEach(it=>{
+    const p=el("p");
+    if(it.def!=null) p.appendChild(document.createTextNode(it.def+" — "));
+    else p.appendChild(document.createTextNode(it.before));
+    const slot=el("button","slot empty","[ ___ ]");slot.type="button";slot.dataset.answer=it.answer;slot.dataset.word="";
+    slot.addEventListener("click",()=>{
+      if(slot.dataset.word){tray.appendChild(makeChip(slot.dataset.word,tray));slot.dataset.word="";slot.textContent="[ ___ ]";slot.className="slot empty";return;}
+      if(selected){slot.dataset.word=selected.word;slot.textContent=selected.word;slot.className="slot";selected.chip.remove();selected=null;}
+    });
+    p.appendChild(slot);
+    if(it.def==null) p.appendChild(document.createTextNode(it.after));
+    lines.appendChild(p);
+  });
+}
+function checkSlot(linesId,key){
+  let ok=0,tot=$(linesId).querySelectorAll(".slot").length;
+  $(linesId).querySelectorAll(".slot").forEach(s=>{const good=norm(s.dataset.word)===norm(s.dataset.answer);s.classList.remove("ok","no");if(s.dataset.word){s.classList.add(good?"ok":"no");if(good)ok++;}});
+  verdict(key,ok,tot);return[ok,tot];
+}
+
+/* multiple choice */
+function buildMC(){const wrap=$("#mcWrap");wrap.innerHTML="";
+  DATA.mc.forEach((q,qi)=>{const box=el("div","q");box.appendChild(el("p",null,(qi+1)+". "+q.q));const opts=el("div","opts");
+    q.opts.forEach((o,oi)=>{const b=el("button","opt");b.type="button";b.appendChild(el("span","mk",String.fromCharCode(97+oi)));b.appendChild(el("span",null,o));
+      b.addEventListener("click",()=>{opts.querySelectorAll(".opt").forEach(x=>x.classList.remove("pick"));b.classList.add("pick");box.dataset.pick=oi;});opts.appendChild(b);});
+    box.appendChild(opts);wrap.appendChild(box);});}
+function checkMC(){let ok=0,tot=DATA.mc.length;
+  $("#mcWrap").querySelectorAll(".q").forEach((box,qi)=>{const pick=box.dataset.pick,ans=DATA.mc[qi].answer,opts=box.querySelectorAll(".opt");
+    opts.forEach(b=>b.classList.remove("ok","no"));
+    if(pick!=null){if(+pick===ans){opts[pick].classList.add("ok");ok++;}else{opts[pick].classList.add("no");}}});
+  verdict("mc",ok,tot);return[ok,tot];}
+
+/* sort */
+function buildSort(){const tray=$("#sortTray"),cols=$("#sortCols");tray.innerHTML="";cols.innerHTML="";
+  const words=DATA.sort.shuffle?shuffle(DATA.sort.words):DATA.sort.words;const answerOf={};DATA.sort.words.forEach(o=>answerOf[o.w]=o.c);
+  words.forEach(o=>tray.appendChild(makeChip(o.w,tray)));
+  DATA.sort.columns.forEach((name,ci)=>{const col=el("div","col");col.appendChild(el("h4",null,name));const drop=el("div","drop");drop.dataset.col=ci;
+    drop.addEventListener("click",e=>{if(e.target.classList.contains("chip"))return;if(selected){const chip=makeSortChip(selected.word,tray);drop.appendChild(chip);selected.chip.remove();selected=null;}});
+    col.appendChild(drop);cols.appendChild(col);});}
+function makeSortChip(word,tray){const chip=el("button","chip",word);chip.type="button";chip.dataset.word=word;
+  chip.addEventListener("click",ev=>{ev.stopPropagation();tray.appendChild(makeChip(word,tray));chip.remove();});return chip;}
+function checkSort(){const answerOf={};DATA.sort.words.forEach(o=>answerOf[o.w]=o.c);let ok=0,tot=DATA.sort.words.length;
+  $("#sortCols").querySelectorAll(".drop").forEach(drop=>{const ci=+drop.dataset.col;
+    drop.querySelectorAll(".chip").forEach(chip=>{const good=answerOf[chip.dataset.word]===ci;
+      chip.style.borderColor=good?"var(--right)":"var(--wrong)";chip.style.background=good?"var(--right-bg)":"var(--wrong-bg)";chip.style.color=good?"var(--right)":"var(--wrong)";if(good)ok++;});});
+  verdict("sort",ok,tot);return[ok,tot];}
+
+/* type-in (exact, single answer) */
+function buildExact(wrapId,items){const wrap=$(wrapId);wrap.innerHTML="";
+  items.forEach((it,i)=>{const row=el("div","pair");row.appendChild(el("label",null,(i+1)+". "+it.clue));const inp=el("input");inp.type="text";inp.placeholder="type the missing word…";inp.dataset.answer=it.answer;row.appendChild(inp);wrap.appendChild(row);});}
+function checkExact(wrapId,key){let ok=0,tot=$(wrapId).querySelectorAll("input").length;
+  $(wrapId).querySelectorAll("input").forEach(inp=>{const good=norm(inp.value)===norm(inp.dataset.answer);inp.classList.remove("ok","no");if(inp.value.trim())inp.classList.add(good?"ok":"no");if(good)ok++;});
+  verdict(key,ok,tot);return[ok,tot];}
+
+/* translation (accept list) */
+function buildTr(){const wrap=$("#trWrap");wrap.innerHTML="";
+  DATA.tr.forEach((it,i)=>{const row=el("div","pair");row.appendChild(el("label",null,(i+1)+". "+it.pl));const inp=el("input");inp.type="text";inp.placeholder="translate into English…";inp.dataset.accept=JSON.stringify(it.accept);row.appendChild(inp);
+    const rv=el("div","reveal","Model answer: "+it.accept[0]);row.appendChild(rv);wrap.appendChild(row);});}
+function checkTr(){let ok=0,tot=DATA.tr.length;
+  $("#trWrap").querySelectorAll("input").forEach(inp=>{const accept=JSON.parse(inp.dataset.accept).map(norm);const good=accept.includes(norm(inp.value));inp.classList.remove("ok","no");if(inp.value.trim())inp.classList.add(good?"ok":"no");if(good)ok++;});
+  verdict("tr",ok,tot);return[ok,tot];}
+
+/* shared */
+function verdict(key,ok,tot){const v=document.querySelector('[data-v="'+key+'"]');if(!tot){v.textContent="";v.className="verdict";return;}v.textContent=ok+" / "+tot+" correct";v.className="verdict "+(ok===tot?"ok":"no");}
+const checks={
+  match:()=>checkSlot("#matchLines","match"),
+  gap:()=>checkSlot("#gapLines","gap"),
+  mc:checkMC, sort:checkSort,
+  ph:()=>checkExact("#phWrap","ph"),
+  two:()=>checkSlot("#twoLines","two"),
+  tr:checkTr
+};
+function checkAll(){const r=Object.values(checks).map(f=>f());const ok=r.reduce((s,x)=>s+x[0],0),tot=r.reduce((s,x)=>s+x[1],0);$("#score").innerHTML="Score: <b>"+ok+" / "+tot+"</b>";}
+function buildAll(){
+  buildSlot("#matchTray","#matchLines",DATA.match.bank,DATA.match.items);
+  buildSlot("#gapTray","#gapLines",DATA.gap.bank,DATA.gap.items);
+  buildMC(); buildSort();
+  buildExact("#phWrap",DATA.ph);
+  buildSlot("#twoTray","#twoLines",DATA.two.bank,DATA.two.items);
+  buildTr();
+  document.querySelectorAll(".verdict").forEach(v=>{v.textContent="";v.className="verdict";});
+  $("#score").innerHTML="Score: <b>—</b>";selected=null;
+}
+document.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>checks[b.dataset.check]()));
+$("#checkAll").addEventListener("click",checkAll);
+$("#resetAll").addEventListener("click",buildAll);
+$("#trReveal").addEventListener("click",()=>document.querySelectorAll("#trWrap .reveal").forEach(r=>r.classList.toggle("show")));
+buildAll();
+</script>
+</body>
+</html>
